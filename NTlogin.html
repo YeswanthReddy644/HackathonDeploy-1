@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Teaching Staff Login - KL ERP</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-box {
+      background: #fff;
+      border: 2px solid #228b22;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px #228b2211;
+      padding: 36px 28px 28px 28px;
+      width: 320px;
+      text-align: center;
+    }
+    .login-box h2 {
+      margin-bottom: 18px;
+      color: #228b22;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1.5px solid #228b22;
+      background: #fff;
+      font-size: 1rem;
+      color: #228b22;
+      transition: border 0.2s;
+    }
+    .login-box input:focus {
+      outline: none;
+      border: 2px solid #228b22;
+    }
+    .login-btn {
+      background: #228b22;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .login-btn:hover {
+      background: #fff;
+      color: #228b22;
+      border: 1.5px solid #228b22;
+    }
+    .links {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #228b22;
+    }
+    .links a {
+      color: #228b22;
+      text-decoration: none;
+      margin: 0 7px;
+      font-weight: 500;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+    .captcha-box {
+      margin: 12px 0 8px 0;
+      padding: 8px 14px;
+      font-weight: bold;
+      background: #fff;
+      color: #228b22;
+      display: inline-block;
+      border-radius: 6px;
+      letter-spacing: 2px;
+      font-size: 1.05rem;
+      user-select: none;
+      border: 1.2px dashed #228b22;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Non-Teaching Staff Login</h2>
+    <form id="loginForm" autocomplete="off">
+      <input type="text" id="ntid" placeholder="Non-Teaching ID" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <div class="captcha-box" id="captchaText"></div><br>
+      <input type="text" id="captchaInput" placeholder="Enter Captcha" required><br>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div class="links">
+      <a href="#">Forgot Password?</a>
+    </div>
+  </div>
+  <script>
+    // Generate captcha
+    function generateCaptcha() {
+      let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let captcha = "";
+      for (let i = 0; i < 6; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return captcha;
+    }
+
+    let captchaCode = generateCaptcha();
+    document.getElementById("captchaText").innerText = captchaCode;
+
+    // Handle login
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let ntId = document.getElementById("ntid").value.trim();
+      let password = document.getElementById("password").value;
+      let captchaInput = document.getElementById("captchaInput").value;
+
+      // Validate NT ID format and assign role
+      let match = ntId.match(/^NT(\d{4})$/);
+      if (!match) {
+        alert("Non-Teaching ID must start with 'NT' followed by exactly 4 digits (e.g., NT1234).");
+        return;
+      }
+
+      let num = parseInt(match[1], 10);
+      let role = "";
+      if (num >= 1000 && num <= 1999) {
+        role = "Warden";
+      } else if (num >= 2000 && num <= 3999) {
+        role = "Technician";
+      } else if (num >= 4000 && num <= 4999) {
+        role = "Vigilance Officer";
+      } else {
+        alert("NT ID not in a valid range for any staff role.\nWarden: NT1000-1999\nTechnician: NT2000-3999\nVigilance Officer: NT4000-4999");
+        return;
+      }
+      if(role == "Warden") {
+        window.location.href = 'non-teaching.html';
+      } else if(role == "Technician") {
+        window.location.href = 'technician.html';
+      } else if(role == "Vigilance Officer") {
+        window.location.href = 'vigilance.html';
+      }
+
+      if (captchaInput !== captchaCode) {
+        alert("Captcha does not match. Try again.");
+        captchaCode = generateCaptcha();
+        document.getElementById("captchaText").innerText = captchaCode;
+        return;
+      }
+
+      // Save NT ID and role in localStorage to show on dashboard
+      localStorage.setItem("ntId", ntId);
+      localStorage.setItem("ntRole", role);
+
+      // Redirect to non-teaching dashboard
+      window.location.href = "non-teaching.html";
+    });
+  </script>
+</body>
+</html>

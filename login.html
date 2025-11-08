@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - KL ERP</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-box {
+      background: #fff;
+      border: 2px solid #a71c1c;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px #a71c1c11;
+      padding: 36px 28px 28px 28px;
+      width: 320px;
+      text-align: center;
+    }
+    .login-box h2 {
+      margin-bottom: 18px;
+      color: #a71c1c;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1.5px solid #a71c1c;
+      background: #fff;
+      font-size: 1rem;
+      color: #a71c1c;
+      transition: border 0.2s;
+    }
+    .login-box input:focus {
+      outline: none;
+      border: 2px solid #a71c1c;
+    }
+    .login-btn {
+      background: #a71c1c;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .login-btn:hover {
+      background: #fff;
+      color: #a71c1c;
+      border: 1.5px solid #a71c1c;
+    }
+    .links {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #a71c1c;
+    }
+    .links a {
+      color: #a71c1c;
+      text-decoration: none;
+      margin: 0 7px;
+      font-weight: 500;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+    .captcha-box {
+      margin: 12px 0 8px 0;
+      padding: 8px 14px;
+      font-weight: bold;
+      background: #fff;
+      color: #a71c1c;
+      display: inline-block;
+      border-radius: 6px;
+      letter-spacing: 2px;
+      font-size: 1.05rem;
+      user-select: none;
+      border: 1.2px dashed #a71c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm" autocomplete="off">
+      <input type="text" id="userid" placeholder="User ID Number" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+      <div class="captcha-box" id="captchaText"></div><br>
+      <input type="text" id="captchaInput" placeholder="Enter Captcha" required><br>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div class="links">
+      <a href="#">Forgot Password?</a> |
+      <a href="#">Parent Registration</a>
+    </div>
+  </div>
+  <script>
+    // Generate captcha
+    function generateCaptcha() {
+      let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let captcha = "";
+      for (let i = 0; i < 6; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return captcha;
+    }
+
+    let captchaCode = generateCaptcha();
+    document.getElementById("captchaText").innerText = captchaCode;
+
+    // Handle login
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let userId = document.getElementById("userid").value;
+      let password = document.getElementById("password").value;
+      let captchaInput = document.getElementById("captchaInput").value;
+
+      if (captchaInput !== captchaCode) {
+        alert("Captcha does not match. Try again.");
+        captchaCode = generateCaptcha();
+        document.getElementById("captchaText").innerText = captchaCode;
+        return;
+      }
+
+      // Save user ID in localStorage to show on dashboard
+      localStorage.setItem("userId", userId);
+
+      // Redirect to dashboard
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>
