@@ -43,7 +43,8 @@ function Home() {
     } else if (role === 'faculty') {
       navigate('/faculty-login');
     } else if (role === 'non-teaching') {
-      navigate('/nt-login');
+      // non-teaching portal has been converted to admin portal
+      navigate('/admin-login');
     }
     closeRoleModal();
   };
@@ -68,7 +69,7 @@ function Home() {
           Faculty <br /><span className={styles.count} data-target="2644" ref={el => countersRef.current[1] = el}>0</span>
         </div>
         <div className={styles.module} onClick={showRoleModal}>
-          Non-Teaching <br /><span className={styles.count} data-target="3843" ref={el => countersRef.current[2] = el}>0</span>
+          Admin <br /><span className={styles.count} data-target="3843" ref={el => countersRef.current[2] = el}>0</span>
         </div>
         <div className={styles.module}>
           Journals <br /><span className={styles.count} data-target="31347" ref={el => countersRef.current[3] = el}>0</span>
@@ -98,7 +99,7 @@ function Home() {
             <h2>Select Your Role</h2>
             <button className={styles.student} onClick={() => selectRole('student')}>Student</button>
             <button className={styles.faculty} onClick={() => selectRole('faculty')}>Faculty</button>
-            <button className={styles.nonTeaching} onClick={() => selectRole('non-teaching')}>Non-Teaching Staff</button>
+            <button className={styles.nonTeaching} onClick={() => selectRole('non-teaching')}>Admin</button>
             <br /><br />
             <button className={styles.cancel} onClick={closeRoleModal}>Cancel</button>
           </div>

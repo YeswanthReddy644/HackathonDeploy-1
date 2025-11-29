@@ -8,14 +8,14 @@
   margin: 0;
   font-family: 'Poppins', Arial, sans-serif;
   background: url("https://www.transparenttextures.com/patterns/diamond-upholstery.png"),
-              linear-gradient(to bottom right, #f0f9f4, #d3f5dc);
+              linear-gradient(to bottom right, #f0f4f9, #dce3f5);
   background-size: cover;
   background-attachment: fixed;
 }
 
 .sidebar {
   width: 250px;
-  background: rgba(34, 139, 34, 0.95); /* green */
+  background: rgba(163, 28, 28, 0.95); /* red - match student dashboard */
   backdrop-filter: blur(10px);
   color: #fff;
   height: 100vh;
@@ -47,7 +47,7 @@
 .sidebar a:hover,
 .dropdownToggle:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  border-left: 4px solid #228b22;
+  border-left: 4px solid #ffd166;
   padding-left: 6px;
 }
 
@@ -68,7 +68,7 @@
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease, padding 0.3s ease;
-  background: rgba(34, 139, 34, 0.9);
+  background: rgba(127, 20, 20, 0.9);
   margin-left: 30px;
   border-radius: 0 5px 5px 0;
 }
@@ -111,7 +111,7 @@
   padding: 25px 35px;
   flex: 1;
   text-align: center;
-  box-shadow: 0 8px 20px rgba(34,139,34,0.13);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
   transition: all 0.3s ease;
   min-width: 200px;
   position: relative;
@@ -120,7 +120,7 @@
 }
 
 .card h3 {
-  color: #228b22;
+  color: #8a1515;
   margin-bottom: 15px;
   font-size: 18px;
   font-weight: 600;
@@ -135,7 +135,7 @@
 
 /* Hover effect for cards */
 .card:hover {
-  box-shadow: 0 12px 25px rgba(34,139,34,0.22);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.22);
   transform: translateY(-8px) scale(1.02);
 }
 
@@ -149,7 +149,7 @@
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(34,139,34,0.18);
+  background: rgba(0,0,0,0.12);
   transform: scale(0);
   animation: ripple-animation 0.6s linear;
   pointer-events: none;
@@ -172,5 +172,5 @@
   margin: 0;
   font-weight: 700;
   font-size: 26px;
-  color: #228b22;
+  color: #333;
 }

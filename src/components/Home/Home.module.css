@@ -2,10 +2,14 @@
 .body {
   font-family: Arial, sans-serif;
   margin: 0;
+  /* lock the whole page to the viewport so it doesn't move up/down */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 100vh;
   background: url("../../20250124_170800(1).jpg") no-repeat center center/cover; /* Adjust path if needed */
-  position: relative;
-  overflow-x: hidden; /* Prevent horizontal scroll due to transform */
+  overflow: hidden; /* Prevent both vertical and horizontal scrolling */
 }
 
 .header {
@@ -41,7 +45,8 @@
   position: relative;
   width: 500px;
   height: 500px;
-  margin: 50px auto;
+  /* keep the circle centered inside the fixed viewport */
+  margin: auto;
 }
 
 .module {

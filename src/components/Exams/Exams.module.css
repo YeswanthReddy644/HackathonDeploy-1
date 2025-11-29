@@ -1,0 +1,10 @@
+.container{max-width:1200px;margin:18px auto;padding:18px;font-family:Inter, system-ui, Arial, sans-serif}
+.header{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.header h1{margin:0;font-weight:800;color:#163f3f}
+.subtitle{color:#666;margin:0}
+.tableWrap{overflow:auto;border-radius:8px;background:#fff;padding:10px;border:1px solid #e8e8e8}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table thead th{background:#a7df9b;color:#163f3f;padding:10px 14px;text-align:left;font-weight:700;border-bottom:1px solid #e0e0e0}
+.table tbody td{padding:12px 14px;border-bottom:1px solid #f0f0f0;color:#222}
+.table tbody tr:nth-child(odd){background:#fbfbfb}
+.table tbody tr:hover{background:#f1f6f1}

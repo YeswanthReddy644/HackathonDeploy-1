@@ -10,6 +10,14 @@ function NonTeachingDashboard() {
     dropdownMenu.classList.toggle(styles.show);
   };
 
+  const handleLogout = (e) => {
+    e.preventDefault();
+    // Clear non-teaching session keys and redirect to the public homepage
+    localStorage.removeItem('ntRole');
+    localStorage.removeItem('ntId');
+    window.location.href = '/index.html';
+  };
+
   const redirectWithAnimation = (card, url, event) => {
     card.classList.add(styles.animate);
 
@@ -63,7 +71,7 @@ function NonTeachingDashboard() {
           <li><a href="#"><i className="fas fa-bullhorn"></i> Notices</a></li>
           <li><a href="#"><i className="fas fa-utensils"></i> Mess Menu</a></li>
           <li><a href="#"><i className="fas fa-user-cog"></i> Staff Management</a></li>
-          <li><a href="#"><i className="fas fa-sign-out-alt"></i> Logout</a></li>
+          <li><a href="#" onClick={handleLogout}><i className="fas fa-sign-out-alt"></i> Logout</a></li>
         </ul>
       </div>
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './NonTeachingLogin.module.css';
-import { getExpectedPassword, validateRolePasswordFormat } from '../../auth/rolePasswords';
+import { validateRolePasswordFormat, getExpectedPassword } from '../../auth/rolePasswords';
 
 function generateCaptcha() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -35,6 +35,8 @@ function NonTeachingLogin() {
   const [captchaInput, setCaptchaInput] = useState('');
   const [captchaCode, setCaptchaCode] = useState('');
   const [errors, setErrors] = useState({});
+  const [mode, setMode] = useState('login'); // login | signup
+  const [popup, setPopup] = useState({ show: false, message: '' });
 
   useEffect(() => setCaptchaCode(generateCaptcha()), []);
 
@@ -58,18 +60,58 @@ function NonTeachingLogin() {
     const digits = ntId.trim().match(/^NT(\d{4})$/)[1];
     const role = deriveRoleFromId(digits);
 
-    // Enforce role-specific password format and value
+    // Read stored credentials (if any)
+    const raw = localStorage.getItem('ntCredentials') || '{}';
+    let creds = {};
+    try { creds = JSON.parse(raw); } catch (err) { creds = {}; }
+
+    // Sign-up: allow a simple password rule (min length) instead of enforcing role policy
+    if (mode === 'signup') {
+      if (creds[ntId.trim()]) {
+        setPopup({ show: true, message: 'Account already exists. Please login.' });
+        setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+        return;
+      }
+      if (!password || password.length < 4) {
+        setErrors({ ...errors, password: 'Password must be at least 4 characters' });
+        return;
+      }
+      creds[ntId.trim()] = { password, role };
+      localStorage.setItem('ntCredentials', JSON.stringify(creds));
+      localStorage.setItem('ntId', ntId.trim());
+      localStorage.setItem('ntRole', role);
+      navigate('/non-teaching-dashboard');
+      return;
+    }
+
+    // Login: if there's a stored credential, verify against it first
+    if (creds[ntId.trim()]) {
+      if (creds[ntId.trim()].password === password) {
+        localStorage.setItem('ntId', ntId.trim());
+        localStorage.setItem('ntRole', creds[ntId.trim()].role || role);
+        navigate('/non-teaching-dashboard');
+        return;
+      }
+      setPopup({ show: true, message: 'Login failed: incorrect credentials' });
+      setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+      return;
+    }
+
+    // No stored credential: fall back to role-password behavior (validate format and expected password)
     const format = validateRolePasswordFormat(role, password);
     if (!format.ok) {
       setErrors({ ...errors, password: 'Password format invalid: ' + format.description });
       return;
     }
-
     const expected = getExpectedPassword(role) || getExpectedPassword('Staff');
     if (expected && password !== expected) {
       setErrors({ ...errors, password: 'Incorrect password for role: ' + role });
       return;
     }
+    // Role fallback success: persist role id and continue
+    localStorage.setItem('ntId', ntId.trim());
+    localStorage.setItem('ntRole', role);
+    navigate('/non-teaching-dashboard');
 
     // Persist minimal info and navigate to dashboard.
     localStorage.setItem('ntId', ntId.trim());
@@ -130,7 +172,15 @@ function NonTeachingLogin() {
           {errors.captcha && <div className={styles.error}>{errors.captcha}</div>}
         </div>
 
-        <button type="submit" className={styles.submitButton}>Login</button>
+        <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
+          <button type="submit" className={styles.submitButton}>{mode === 'login' ? 'Login' : 'Sign Up'}</button>
+          <button type="button" className={styles.secondaryButton} onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
+            {mode === 'login' ? 'Switch to Sign Up' : 'Back to Login'}
+          </button>
+        </div>
+        {popup.show && (
+          <div style={{ marginTop: 12, padding: '10px 14px', background: '#ffdddd', color: '#a71c1c', border: '1px solid #a71c1c', borderRadius: 8, fontWeight: 600 }}>{popup.message}</div>
+        )}
       </form>
     </div>
   );

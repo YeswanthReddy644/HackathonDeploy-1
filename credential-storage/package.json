@@ -1,0 +1,33 @@
+{
+  "name": "credential-storage",
+  "version": "1.0.0",
+  "description": "A storage system for saving user credentials for various types of logins.",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "sqlite3": "^5.0.2",
+    "dotenv": "^10.0.0",
+    "bcrypt": "^5.0.1",
+    "jsonwebtoken": "^8.5.1"
+  },
+  "devDependencies": {
+    "typescript": "^4.4.3",
+    "ts-node": "^10.0.0",
+    "jest": "^27.0.6",
+    "@types/jest": "^27.0.1",
+    "@types/node": "^16.0.0",
+    "@types/express": "^4.17.13"
+  },
+  "keywords": [
+    "credentials",
+    "storage",
+    "login",
+    "authentication"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

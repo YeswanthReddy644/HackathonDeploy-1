@@ -1,0 +1,7 @@
+.container{max-width:1000px;margin:18px auto;padding:18px;font-family:Inter, system-ui, Arial, sans-serif}
+.header{margin-bottom:16px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;padding:12px;border-radius:8px;border:1px solid #eaeaea}
+.row{display:flex;justify-content:space-between;align-items:center}
+.meta{color:#666;font-weight:700}
+.journal{margin-top:6px;color:#333}

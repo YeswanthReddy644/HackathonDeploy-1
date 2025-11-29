@@ -1,0 +1,12 @@
+.page { padding: 18px 24px; font-family: 'Segoe UI', Arial, sans-serif; min-height: calc(100vh - 40px); background: #f7fbfc }
+.headerRow { display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px }
+.cgpaBox { margin: 0 auto; background: #2d9f4c; color: white; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 1.3rem }
+.note { background: #e9eef1; color: #333; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px }
+.infoBar { color: #176; padding: 8px 4px; margin-bottom: 12px }
+.tableWrap { background: #fff; border-radius: 8px; padding: 12px; border: 1px solid #e6e6e6 }
+.resultTable { width: 100%; border-collapse: collapse; font-size: 13px }
+.resultTable thead th { background: #dff0d9; padding: 9px; color: #176; border-bottom: 1px solid #ddd }
+.resultTable tbody td { padding: 9px; border-bottom: 1px solid #f1f1f1 }
+.resultTable tbody tr:hover { background: #fbfdfb }
+.left { text-align: left }
+.total { padding: 8px 0; color: #666 }

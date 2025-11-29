@@ -18,6 +18,8 @@ export default function FacultyLogin() {
   const [captchaInput, setCaptchaInput] = useState('');
   const [captchaCode, setCaptchaCode] = useState('');
   const [errors, setErrors] = useState({});
+  const [popup, setPopup] = useState({ show: false, message: '' });
+  const [mode, setMode] = useState('login'); // 'login' or 'signup'
 
   useEffect(() => {
     setCaptchaCode(generateCaptcha());
@@ -33,8 +35,6 @@ export default function FacultyLogin() {
       return;
     }
 
-    // TODO: Replace with real authentication API call.
-    // For now, accept any non-empty facultyId/password as success.
     const errs = {};
     if (!facultyId) errs.facultyId = 'Please enter Faculty ID.';
 
@@ -42,14 +42,44 @@ export default function FacultyLogin() {
     const format = validateRolePasswordFormat('Faculty', password);
     if (!format.ok) errs.password = `Password format invalid: ${format.description}`;
 
-    const expected = getExpectedPassword('Faculty');
-    if (expected && password !== expected) errs.password = 'Incorrect password for Faculty.';
-
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    localStorage.setItem('facultyId', facultyId);
-    navigate('/faculty-dashboard');
+    try {
+      const raw = localStorage.getItem('facultyCredentials') || '{}';
+      const creds = JSON.parse(raw);
+
+      if (mode === 'signup') {
+        if (creds[facultyId]) {
+          setPopup({ show: true, message: 'Account already exists. Please login.' });
+          setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+          return;
+        }
+        creds[facultyId] = password;
+        localStorage.setItem('facultyCredentials', JSON.stringify(creds));
+        localStorage.setItem('facultyId', facultyId);
+        navigate('/faculty-dashboard');
+      } else {
+        // login mode
+        if (creds[facultyId]) {
+          if (creds[facultyId] === password) {
+            localStorage.setItem('facultyId', facultyId);
+            navigate('/faculty-dashboard');
+          } else {
+            setPopup({ show: true, message: 'Login failed: incorrect credentials' });
+            setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+          }
+        } else {
+          // No local account found
+          setPopup({ show: true, message: 'No account found. Please sign up first.' });
+          setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+        }
+      }
+    } catch (err) {
+      console.error('Faculty credential storage error', err);
+      setPopup({ show: true, message: 'An error occurred. Try again.' });
+      setTimeout(() => setPopup({ show: false, message: '' }), 3000);
+    }
   };
 
   return (
@@ -90,6 +120,24 @@ export default function FacultyLogin() {
           <br />
           <button type="submit" className={styles.loginBtn}>Login</button>
         </form>
+        {popup.show && (
+          <div style={{
+            marginTop: 12,
+            padding: '10px 14px',
+            background: '#ffdddd',
+            color: '#0b5b8a',
+            border: '1px solid #0b5b8a',
+            borderRadius: 8,
+            fontWeight: 600,
+          }}>{popup.message}</div>
+        )}
+        <div style={{ marginTop: 10 }}>
+          {mode === 'login' ? (
+            <button onClick={() => setMode('signup')} className={styles.loginBtn} style={{ background: '#fff', color: '#0b5b8a', border: '1.5px solid #0b5b8a' }}>Sign Up</button>
+          ) : (
+            <button onClick={() => setMode('login')} className={styles.loginBtn} style={{ background: '#fff', color: '#0b5b8a', border: '1.5px solid #0b5b8a' }}>Back to Login</button>
+          )}
+        </div>
         <div className={styles.links}>
           <a href="#">Forgot Password?</a> |
           <a href="#">Contact Admin</a>

@@ -207,7 +207,7 @@
       <li><a href="#"><i class="fas fa-book"></i> Research & Publications</a></li>
       <li><a href="#"><i class="fas fa-award"></i> Achievements</a></li>
       <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
-      <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+          <li><a href="#" id="facultyLogout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>
 
@@ -270,6 +270,15 @@
     const facultyId = localStorage.getItem("facultyId") || "Faculty";
     document.getElementById("facultyWelcome").textContent = "Welcome, " + facultyId;
   });
+
+  // Attach logout behaviour for the static faculty dashboard — clear faculty session and go to faculty login page
+  (function(){
+    try{
+      const link = document.getElementById('facultyLogout');
+      if(!link) return;
+      link.addEventListener('click', function(e){ e.preventDefault(); try{ localStorage.removeItem('facultyId'); }catch(_){}; window.location.href = 'faculty-login.html'; });
+    }catch(e){ console.warn('faculty logout attach failed', e); }
+  })();
 </script>
 </body>
 </html>

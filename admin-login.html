@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Login / Sign up - KL ERP</title>
+  <style>
+    body{font-family:Segoe UI,Arial;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f6fbff}
+    .box{background:#fff;border-radius:12px;border:2px solid #a71c1c;padding:28px;width:380px;box-shadow:0 8px 40px rgba(0,0,0,0.06)}
+    h2{color:#a71c1c;margin:0 0 14px 0;font-size:24px}
+    input{width:100%;padding:10px;border-radius:6px;border:1.5px solid #ddd;margin:8px 0}
+    .primary{background:#a71c1c;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;font-weight:700}
+    .secondary{background:#fff;color:#a71c1c;border:1px solid #a71c1c;padding:10px;border-radius:8px;cursor:pointer}
+    .row{display:flex;gap:8px;margin-top:8px}
+    .msg{color:#b00020;margin-top:10px;font-weight:600}
+    .small{font-size:13px;color:#666;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Admin Login</h2>
+    <form id="adminForm" autocomplete="off">
+      <input id="adminId" placeholder="ADMIN001" required />
+      <input id="adminPassword" type="password" placeholder="Password" required />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div style="font-size:12px;color:#555">Captcha: <span id="captchaText" style="font-weight:700;letter-spacing:2px"></span></div>
+        <button type="button" id="refreshCaptcha" style="background:transparent;border:none;cursor:pointer">↻</button>
+      </div>
+      <input id="captchaInput" placeholder="Enter Captcha" style="margin-top:8px" required />
+
+      <div class="row">
+        <button type="submit" id="submitBtn" class="primary">Login</button>
+        <button type="button" id="toggleBtn" class="secondary">Switch to Sign Up</button>
+      </div>
+
+      <div id="message" class="msg"></div>
+      <div class="small">Accounts are stored locally for demo only. For production use server-side authentication and hashed passwords.</div>
+    </form>
+  </div>
+
+  <script>
+    // Minimal admin signup/login using localStorage key 'adminCredentials'
+    function genCaptcha(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=chars.charAt(Math.floor(Math.random()*chars.length));return c}
+    let captcha = genCaptcha();
+    document.getElementById('captchaText').innerText = captcha;
+    document.getElementById('refreshCaptcha').addEventListener('click', ()=>{captcha = genCaptcha(); document.getElementById('captchaText').innerText = captcha})
+
+    let mode='login';
+    const toggleBtn=document.getElementById('toggleBtn');
+    const submitBtn=document.getElementById('submitBtn');
+    const msg=document.getElementById('message');
+
+    toggleBtn.addEventListener('click', ()=>{
+      mode = mode === 'login' ? 'signup' : 'login';
+      submitBtn.textContent = mode === 'login' ? 'Login' : 'Sign Up';
+      toggleBtn.textContent = mode === 'login' ? 'Switch to Sign Up' : 'Back to Login';
+      msg.textContent = '';
+    });
+
+    document.getElementById('adminForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const id = document.getElementById('adminId').value.trim();
+      const pw = document.getElementById('adminPassword').value;
+      const cap = document.getElementById('captchaInput').value;
+      if(!/^ADMIN\w{1,}$/.test(id)) { msg.textContent = 'Admin ID should start with ADMIN and have letters/digits (e.g. ADMIN001)'; return }
+      if(cap !== captcha) { msg.textContent = 'Captcha does not match'; captcha = genCaptcha(); document.getElementById('captchaText').innerText = captcha; return }
+
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem('adminCredentials')||'{}'); } catch(e) { store = {} }
+
+      if(mode === 'signup'){
+        if(store[id]) { msg.textContent = 'Account exists - please login'; return }
+        if(!pw || pw.length<4) { msg.textContent = 'Password must be at least 4 chars'; return }
+        store[id] = { password: pw };
+        localStorage.setItem('adminCredentials', JSON.stringify(store));
+        localStorage.setItem('adminId', id);
+        // redirect to admin dashboard
+        window.location.href = 'admin-dashboard.html';
+        return;
+      }
+
+      // login flow
+      if(store[id]){
+        if(store[id].password === pw){
+          localStorage.setItem('adminId', id);
+          window.location.href = 'admin-dashboard.html';
+          return;
+        } else { msg.textContent = 'Incorrect password'; return }
+      }
+
+      msg.textContent = 'No account found for this Admin ID — sign up first.';
+    });
+  </script>
+</body>
+</html>

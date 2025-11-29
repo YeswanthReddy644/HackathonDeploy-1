@@ -1,0 +1,7 @@
+.container{max-width:1000px;margin:18px auto;padding:18px;font-family:Inter, system-ui, Arial, sans-serif}
+.header{margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:8px;padding:12px;border:1px solid #eee;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.titleRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meta{color:#666;font-weight:700}
+.footer{margin-top:8px;color:#333}

@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './FacultyDashboard.module.css'; // Import CSS Module
+import FACULTY_CLASSES from '../../data/facultyClasses';
+import FACULTY_STUDENTS from '../../data/facultyStudents';
+import ASSIGNMENTS_REVIEW from '../../data/assignmentsReviewData';
+import RESEARCH_PAPERS from '../../data/researchPapersData';
 
 function FacultyDashboard() {
   const navigate = useNavigate();
@@ -8,6 +12,13 @@ function FacultyDashboard() {
   const toggleDropdown = (element) => {
     const dropdownMenu = element.nextElementSibling;
     dropdownMenu.classList.toggle(styles.show);
+  };
+
+  const handleLogout = (e) => {
+    e.preventDefault();
+    // Clear faculty session key and redirect to the public homepage
+    localStorage.removeItem('facultyId');
+    window.location.href = '/index.html';
   };
 
   const redirectWithAnimation = (card, url, event) => {
@@ -26,11 +37,15 @@ function FacultyDashboard() {
 
     setTimeout(() => ripple.remove(), 600);
     setTimeout(() => {
-      // For now, these are placeholder URLs. In a full app, you'd have routes for these
       if (url && url !== '#') {
-        // navigate(url); // Uncomment this line if you have actual routes for these
+        // if this is a client internal route use navigate, otherwise treat as external path
+        if (typeof url === 'string' && url.startsWith('/')) {
+          navigate(url);
+        } else {
+          window.location.href = url;
+        }
       }
-      console.log(`Navigating to: ${url}`); // Placeholder
+      console.log(`Navigating to: ${url}`);
     }, 300);
   };
 
@@ -64,7 +79,7 @@ function FacultyDashboard() {
           <li><a href="#"><i className="fas fa-book"></i> Research & Publications</a></li>
           <li><a href="#"><i className="fas fa-award"></i> Achievements</a></li>
           <li><a href="#"><i className="fas fa-user"></i> Profile</a></li>
-          <li><a href="#"><i className="fas fa-sign-out-alt"></i> Logout</a></li>
+          <li><a href="#" onClick={handleLogout}><i className="fas fa-sign-out-alt"></i> Logout</a></li>
         </ul>
       </div>
 
@@ -74,24 +89,24 @@ function FacultyDashboard() {
         </header>
 
         <div className={styles.dashboardCards}>
-          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '#', e)}>
+          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '/faculty/classes', e)}>
             <h3><i className="fas fa-chalkboard"></i> Classes Today</h3>
-            <p>4</p>
+            <p>{FACULTY_CLASSES.length}</p>
           </div>
 
-          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '#', e)}>
+          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '/faculty/students', e)}>
             <h3><i className="fas fa-users"></i> Students Assigned</h3>
-            <p>120</p>
+            <p>{FACULTY_STUDENTS.length}</p>
           </div>
 
-          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '#', e)}>
+          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '/faculty/assignments-review', e)}>
             <h3><i className="fas fa-file-alt"></i> Assignments to Review</h3>
-            <p>8</p>
+            <p>{ASSIGNMENTS_REVIEW.length}</p>
           </div>
 
-          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '#', e)}>
+          <div className={styles.card} onClick={(e) => redirectWithAnimation(e.currentTarget, '/faculty/research', e)}>
             <h3><i className="fas fa-book"></i> Research Papers</h3>
-            <p>3</p>
+            <p>{RESEARCH_PAPERS.length}</p>
           </div>
         </div>
       </div>

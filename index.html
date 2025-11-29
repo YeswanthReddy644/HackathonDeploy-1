@@ -4,9 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FEDF Project</title>
+
+    <style>
+      /* Ensure the page fits the viewport and remove the browser scrollbar */
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Full-viewport background texture (change path to your asset) */
+      body {
+        overflow: hidden; /* keep no page scrollbar if desired */
+        background-image: url('/assets/bg-texture.png');
+        background-size: cover;          /* fill the viewport */
+        background-position: center;     /* keep centered */
+        background-repeat: no-repeat;
+        background-attachment: fixed;    /* keeps texture fixed on scroll */
+      }
+
+      /* Make the React root fill the page */
+      #root {
+        min-height: 100vh; /* ensures child app can fill viewport */
+        box-sizing: border-box;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+  <!-- Dialogflow Chatbot -->
+ <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script> 
+ <df-messenger intent="WELCOME" chat-title="BOTTYY" agent-id="77b3f537-5e4e-4077-9815-cfcf5a2285b6" language-code="en" ></df-messenger>
+</body>
+
   </body>
 </html>

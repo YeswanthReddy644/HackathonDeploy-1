@@ -12,18 +12,34 @@
   * {
     box-sizing: border-box;
   }
+
+  /* Aesthetic, subtle textured gradient background that always fills the viewport */
   body {
     margin: 0;
     font-family: "Poppins", Arial, sans-serif;
-    background: url("https://www.transparenttextures.com/patterns/diamond-upholstery.png"), 
-                linear-gradient(to bottom right, #f0f4f9, #dce3f5);
-    background-size: cover;
-    background-attachment: fixed;
+    min-height: 100vh;
+    color: #222;
+
+    /* Layer 1: soft diagonal gradient
+       Layer 2: subtle repeating texture (light lines) for depth
+       Layer 3: faint vignette radial to focus center */
+    background-image:
+      linear-gradient(135deg, #f6fbff 0%, #e8f0fb 60%, #f0f6fb 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 28px),
+      radial-gradient(ellipse at center, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.00) 50%);
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-size: cover, 28px 28px, cover;
+    background-attachment: fixed, scroll, fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  /* enable smooth scrolling for in-page anchors */
+  html { scroll-behavior: smooth; }
 
   .sidebar {
     width: 250px;
-    background: rgba(163, 28, 28, 0.95); /* slightly translucent */
+    background: rgba(163, 28, 28, 0.95);
     backdrop-filter: blur(10px);
     color: #fff;
     height: 100vh;
@@ -113,14 +129,14 @@
   }
 
   .card {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 25px 35px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 22px 30px;
     flex: 1;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(18,38,63,0.08);
+    transition: all 0.28s cubic-bezier(.2,.9,.3,1);
     min-width: 200px;
     position: relative;
     overflow: hidden;
@@ -129,8 +145,8 @@
 
   .card h3 {
     color: #8a1515;
-    margin-bottom: 15px;
-    font-size: 18px;
+    margin-bottom: 12px;
+    font-size: 17px;
     font-weight: 600;
   }
 
@@ -138,26 +154,26 @@
     font-size: 28px;
     font-weight: 700;
     margin: 0;
-    color: #222;
+    color: #111827;
   }
 
   /* Hover effect for cards */
   .card:hover {
-    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    box-shadow: 0 14px 30px rgba(18,38,63,0.12);
     transform: translateY(-8px) scale(1.02);
   }
 
   /* Scale animation on click */
   .card.animate {
-    transform: scale(0.92);
-    transition: transform 0.2s ease;
+    transform: scale(0.94);
+    transition: transform 0.18s ease;
   }
 
   /* Ripple effect */
   .ripple {
     position: absolute;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.12);
     transform: scale(0);
     animation: ripple-animation 0.6s linear;
     pointer-events: none;
@@ -168,6 +184,27 @@
       transform: scale(4);
       opacity: 0;
     }
+  }
+
+  /* Logout button */
+  .logout-btn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #a31c1c;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+  }
+
+  .logout-btn:hover {
+    background-color: #7f1414;
   }
 
   /* Header */
@@ -185,30 +222,31 @@
 </style>
 </head>
 <body>
+  <button class="logout-btn" id="logoutBtn">Logout</button>
   <div class="sidebar">
     <h2>ERP Menu</h2>
     <ul>
-      <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
       <li class="dropdown">
         <div class="dropdown-toggle" onclick="toggleDropdown(this)">
           <i class="fas fa-book"></i> Academic Registration
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">New Registration</a></li>
-          <li><a href="#">Modify Registration</a></li>
-          <li><a href="#">Cancel Registration</a></li>
+          <li><a href="new_registration.html">New Registration</a></li>
+          <li><a href="modify_registration.html">Modify Registration</a></li>
+          <li><a href="cancel_registration.html">Cancel Registration</a></li>
         </ul>
       </li>
-      <li><a href="#"><i class="fas fa-clipboard-list"></i> Attendance Register</a></li>
+      <li><a href="#attendance"><i class="fas fa-clipboard-list"></i> Attendance Register</a></li>
       <li class="dropdown">
         <div class="dropdown-toggle" onclick="toggleDropdown(this)">
           <i class="fas fa-stream"></i> Courses
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">Current Courses</a></li>
-          <li><a href="#">Course History</a></li>
+              <li><a href="#current-courses">Current Courses</a></li>
+              <li><a href="#course-history">Course History</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -217,8 +255,8 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">Exam Schedule</a></li>
-          <li><a href="#">Results</a></li>
+              <li><a href="#exam-schedule">Exam Schedule</a></li>
+              <li><a href="#results">Results</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -227,8 +265,8 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">Join Clubs</a></li>
-          <li><a href="#">Activities Calendar</a></li>
+              <li><a href="#join-clubs">Join Clubs</a></li>
+              <li><a href="#activities">Activities Calendar</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -237,8 +275,8 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">View Fees</a></li>
-          <li><a href="#">Make Payment</a></li>
+              <li><a href="#view-fees">View Fees</a></li>
+              <li><a href="#make-payment">Make Payment</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -247,8 +285,8 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">Room Allotment</a></li>
-          <li><a href="#">Mess Menu</a></li>
+              <li><a href="#room-allotment">Room Allotment</a></li>
+              <li><a href="#mess-menu">Mess Menu</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -257,9 +295,9 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">Search Books</a></li>
-          <li><a href="#">Issued Books</a></li>
-          <li><a href="#">Return Books</a></li>
+              <li><a href="#library-search">Search Books</a></li>
+              <li><a href="#library-issued">Issued Books</a></li>
+              <li><a href="#library-return">Return Books</a></li>
         </ul>
       </li>
       <li class="dropdown">
@@ -268,42 +306,138 @@
           <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
         </div>
         <ul class="dropdown-menu">
-          <li><a href="#">View Profile</a></li>
-          <li><a href="#">Edit Profile</a></li>
-          <li><a href="#">Change Password</a></li>
+              <li><a href="#profile">View Profile</a></li>
+              <li><a href="#edit-profile">Edit Profile</a></li>
+              <li><a href="#change-password">Change Password</a></li>
         </ul>
       </li>
-      <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      <li><a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>
 
   <div class="main-content">
     <header>
-      <h1>Welcome, 2400031644</h1>
+      <h1 id="welcomeUser">Welcome, Student</h1>
     </header>
 
     <div class="dashboard-cards">
       <!-- Attendance -->
-      <div class="card" onclick="redirectWithAnimation(this, 'attendance.html', event)">
+      <div class="card" onclick="redirectWithAnimation(this, '#attendance', event)">
         <h3><i class="fas fa-user-check"></i> Attendance %</h3>
         <p>92%</p>
       </div>
 
+      <!-- Page sections for in-page navigation targets -->
+      <section id="attendance" style="margin-top:40px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Attendance Register</h2>
+        <p>Quick access to attendance and register details. Click the Attendance card above for full page.</p>
+      </section>
+
+      <section id="current-courses" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Current Courses</h2>
+        <p>List of the currently active course sections for the logged-in student.</p>
+      </section>
+
+      <section id="course-history" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Course History</h2>
+        <p>Previously completed course information.</p>
+      </section>
+
+      <section id="exam-schedule" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Exam Schedule</h2>
+        <p>Exam history and previous schedules.</p>
+      </section>
+
+      <section id="results" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Results</h2>
+        <p>Summary of declared results and grades.</p>
+      </section>
+
+      <section id="join-clubs" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Join Clubs</h2>
+        <p>Club membership options and sign-up links.</p>
+      </section>
+
+      <section id="activities" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Activities Calendar</h2>
+        <p>Upcoming campus activities and events.</p>
+      </section>
+
+      <section id="view-fees" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>View Fees</h2>
+        <p>Fee balances, receipts and payment history.</p>
+      </section>
+
+      <section id="make-payment" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Make Payment</h2>
+        <p>Pay fees online (placeholder).</p>
+      </section>
+
+      <section id="room-allotment" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Room Allotment</h2>
+        <p>Hostel room allocation options.</p>
+      </section>
+
+      <section id="mess-menu" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Mess Menu</h2>
+        <p>Daily mess menu and meal-related information.</p>
+      </section>
+
+      <section id="library-search" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Library – Search</h2>
+        <p>Find books in the library catalog here.</p>
+      </section>
+
+      <section id="library-issued" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Library – Issued Books</h2>
+        <p>Books currently issued to the student.</p>
+      </section>
+
+      <section id="library-return" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Library – Return Books</h2>
+        <p>Return workflow and due dates.</p>
+      </section>
+
+      <section id="profile" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Profile</h2>
+        <p>View your profile details here.</p>
+      </section>
+
+      <section id="edit-profile" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Edit Profile</h2>
+        <p>Edit profile details placeholder.</p>
+      </section>
+
+      <section id="change-password" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;margin-bottom:60px;">
+        <h2>Change Password</h2>
+        <p>Change password flow placeholder.</p>
+      </section>
+
+      <section id="assignments" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;">
+        <h2>Assignments</h2>
+        <p>Assignments due and submission status here.</p>
+      </section>
+
+      <section id="exams" style="margin-top:24px;padding:18px;background:#fff;border-radius:8px;border:1px solid #e6e6e6;margin-bottom:60px;">
+        <h2>Exam History</h2>
+        <p>Exam calendar and details.</p>
+      </section>
+
       <!-- CGPA -->
-      <div class="card" onclick="redirectWithAnimation(this, 'cgpa.html', event)">
+      <div class="card" onclick="redirectWithAnimation(this, '#results', event)">
         <h3><i class="fas fa-graduation-cap"></i> CGPA</h3>
-        <p>8.65</p>
+        <p id="cardCgpa">8.65</p>
       </div>
 
       <!-- Assignments -->
-      <div class="card" onclick="redirectWithAnimation(this, 'assignments.html', event)">
+      <div class="card" onclick="redirectWithAnimation(this, '#assignments', event)">
         <h3><i class="fas fa-tasks"></i> Assignments Due</h3>
         <p>3</p>
       </div>
 
       <!-- Exams -->
-      <div class="card" onclick="redirectWithAnimation(this, 'exams.html', event)">
-        <h3><i class="fas fa-calendar-alt"></i> Upcoming Exams</h3>
+      <div class="card" onclick="redirectWithAnimation(this, '#exams', event)">
+        <h3><i class="fas fa-calendar-alt"></i> Exam History</h3>
         <p>2</p>
       </div>
     </div>
@@ -334,11 +468,118 @@
     // Remove ripple after animation
     setTimeout(() => ripple.remove(), 600);
 
-    // Redirect after a delay
+    // Redirect or scroll after a delay
     setTimeout(() => {
-      window.location.href = url;
+      try {
+        if (typeof url === 'string' && url.startsWith('#')) {
+          const id = url.slice(1);
+          const el = document.getElementById(id);
+          if (el) {
+            // Smooth scroll to target element
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Update hash after a short delay so browser history contains it
+            setTimeout(() => { location.hash = url; }, 350);
+          } else {
+            // fallback: navigate normally
+            window.location.href = url;
+          }
+        } else {
+          window.location.href = url;
+        }
+      } catch (err) {
+        window.location.href = url;
+      }
     }, 300);
   }
+
+  // When this static dashboard loads, prefer a logged-in userId (from localStorage)
+  // so page shows the actual ID after a successful login.
+  (function setWelcomeFromStorage(){
+    try{
+      const uid = localStorage.getItem('userId');
+      if(uid){
+        const el = document.getElementById('welcomeUser');
+        if(el) el.textContent = `Welcome, ${uid}`;
+      }
+    }catch(e){
+      console.warn('Could not read userId from storage', e);
+    }
+  })();
+
+  // If the page was opened with a hash (from other pages / logout links like dashboard.html#home),
+  // ensure we perform a smooth scroll to the section after load.
+  document.addEventListener('DOMContentLoaded', function() {
+    if (location.hash) {
+      const id = location.hash.substring(1);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // Make the logout button and link clear the student session and redirect to the public homepage
+  (function attachLogout(){
+    try{
+      const btn = document.getElementById('logoutBtn');
+      if(btn){
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          try{ localStorage.removeItem('userId'); }catch(_){ }
+          // Send the user back to the public landing page
+          window.location.href = 'index.html';
+        });
+      }
+      const a = document.getElementById('logoutLink');
+      if(a){
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          try{ localStorage.removeItem('userId'); }catch(_){ }
+          // Send the user back to the public landing page
+          window.location.href = 'index.html';
+        });
+      }
+    }catch(e){ console.warn('could not attach logout handler', e); }
+  })();
+
+  // --- Compute CGPA for static dashboard and keep the outside/inside values in sync ---
+  // (This uses the same sample data as the React app so both show consistent values.)
+  (function syncStaticCgpa(){
+    try{
+      const SAMPLE_RESULTS = [
+        { id: 1, gp: 10, credits: 1 },
+        { id: 2, gp: 10, credits: 4 },
+        { id: 3, gp: 8, credits: 2 },
+        { id: 4, gp: 10, credits: 3 },
+        { id: 5, gp: 10, credits: 2 },
+        { id: 6, gp: 10, credits: 4 },
+        { id: 7, gp: 10, credits: 5 }
+      ];
+
+      function computeCgpa(results){
+        const declaredCredits = results.reduce((acc, r) => acc + (r.credits || 0), 0);
+        const cumulativePoints = results.reduce((acc, r) => acc + ((r.gp || 0) * (r.credits || 0)), 0);
+        const cgpa = declaredCredits > 0 ? cumulativePoints / declaredCredits : 0;
+        return { declaredCredits, cumulativePoints, cgpa };
+      }
+
+      const { cgpa } = computeCgpa(SAMPLE_RESULTS);
+      const cardEl = document.getElementById('cardCgpa');
+      if(cardEl) cardEl.textContent = cgpa.toFixed(2);
+
+      // Optionally show the computed CGPA inside the Results section if needed
+      const resultsSection = document.getElementById('results');
+      if(resultsSection){
+        let existing = resultsSection.querySelector('.computed-cgpa');
+        if(!existing){
+          existing = document.createElement('div');
+          existing.className = 'computed-cgpa';
+          existing.style.marginTop = '8px';
+          existing.style.fontWeight = '700';
+          resultsSection.appendChild(existing);
+        }
+        existing.textContent = `Computed CGPA : ${cgpa.toFixed(2)}`;
+      }
+    }catch(e){ console.warn('Could not compute static CGPA', e); }
+  })();
 </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+.container{max-width:1000px;margin:18px auto;padding:18px;font-family:Inter, system-ui, Arial, sans-serif}
+.header{margin-bottom:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{padding:12px;border-radius:8px;background:#fff;border:1px solid #eaeaea}
+.titleRow{display:flex;justify-content:space-between;align-items:center}
+.meta{color:#777}
+.small{margin-top:6px;color:#444}
+.actions{display:flex;gap:8px;margin-top:8px}
+.button{background:#0b5b8a;color:#fff;padding:6px 10px;border-radius:6px;border:none}
+.buttonAlt{background:#fff;border:1px solid #0b5b8a;color:#0b5b8a;padding:6px 10px;border-radius:6px}
